@@ -46,3 +46,18 @@ class Solution:
         return res if res < float('inf') else -1
 #time complexity: O(E + V) where E is the number of edges and V is the number of vertices
 #space complexity: O(V) where V is the number of vertices
+
+#bellman-ford
+from typing import List
+class Solution:
+    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:
+        dist = [float('inf')] * n
+        dist[k - 1] = 0
+        for _ in range(n - 1):
+            for u, v, w in times:
+                if dist[u - 1] + w < dist[v - 1]:
+                    dist[v - 1] = dist[u - 1] + w
+        maxDist = max(dist)
+        return maxDist if maxDist < float('inf') else -1
+#time complexity: O(V * E) where V is the number of vertices and E is the number of edges
+#space complexity: O(V) where V is the number of vertices
