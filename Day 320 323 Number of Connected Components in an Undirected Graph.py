@@ -55,3 +55,30 @@ class Solution:
         return res
 #time complexity: O(V+E) where V is the number of nodes and E is the number of edges
 #space complexity: O(V+E) where V is the number of nodes and E is the number of edges
+
+#bfs
+from collections import deque
+class Solution:
+    def count(self, n: int, edges: List[List[int]]) -> int:
+        adj = [[] for _ in range(n)]
+        visit = [False] * n
+        for u, v in edges:
+            adj[u].append(v)
+            adj[v].append(u)
+        def bfs(node):
+            q = deque([node])
+            visit[node] = True
+            while q:
+                cur = q.popleft()
+                for nei in adj[cur]:
+                    if not visit[nei]:
+                        visit[nei] = True
+                        q.append(nei)
+        res = 0
+        for node in range(n):
+                if not visit[node]:
+                    res += 1
+                    bfs(node)
+        return res
+#time complexity: O(V+E) where V is the number of nodes and E is the number of edges
+#space complexity: O(V+E) where V is the number of nodes and E is the number of edges
