@@ -47,3 +47,19 @@ class Solution:
         return dfs(0, True)
 #time complexity: O(n) where n is the length of prices
 #space complexity: O(n) where n is the length of prices
+
+#sp op
+from typing import List
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        n = len(prices)
+        dp1_buy, dp1_sell = 0, 0
+        dp2_buy = 0
+        for i in range(n - 1, -1, -1):
+            dp_buy = max(dp1_buy, dp1_sell - prices[i])
+            dp_sell = max(dp1_sell, dp2_buy + prices[i])
+            dp2_buy = dp1_buy
+            dp1_buy, dp1_sell = dp_buy, dp_sell
+        return dp1_sell
+#time complexity: O(n) where n is the length of prices
+#space complexity: O(1)
