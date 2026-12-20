@@ -25,6 +25,7 @@ Constraints:
 '''
 
 #dp
+from collections import defaultdict
 from typing import List
 class Solution:
     def findTargetSumWays(self, nums: List[int], target: int) -> int:
@@ -39,3 +40,19 @@ class Solution:
         return dfs(0, 0)
 #time complexity: O(n * m) where n is the length of nums and m is the range of total sum
 #space complexity: O(n * m) where n is the length of nums and m is the range of total sum
+
+#sp op
+from typing import List
+class Solution:
+    def findTarget(self, nums: List[int], target: int) -> int:
+        dp = defaultdict(int)
+        dp[0] = 1
+        for num in nums:
+            nextDp = defaultdict(int)
+            for total, count in dp.items():
+                nextDp[total + num] += count
+                nextDp[total - num] += count
+            dp = nextDp
+        return dp[target]
+#time complexity: O(n * m) where n is the length of nums and m is the range of total sum
+#space complexity: O(m) where m is the range of total sum
