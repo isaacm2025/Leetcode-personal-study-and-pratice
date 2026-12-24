@@ -43,3 +43,18 @@ class Solution:
         return seen.pop()
 #time complexity: O(n) where n is the length of nums
 #space complexity: O(n) where n is the length of nums
+
+#sorting
+from typing import List
+class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        nums.sort()
+        i = 0
+        while i < len(nums) - 1:
+            if nums[i] == nums[i + 1]:
+                i += 2
+            else:
+                return nums[i]
+        return nums[i]
+#time complexity: O(nlogn) where n is the length of nums
+#space complexity: O(1)
