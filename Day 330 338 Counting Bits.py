@@ -33,3 +33,13 @@ class Solution:
         return res
 #time complexity: O(n log n) where n is the input integer
 #space complexity: O(n) where n is the input integer
+
+#op
+class Solution:
+    def countBits(self, n: int) -> List[int]:
+        res = [0] * (n + 1)
+        for i in range(n + 1):
+            res[i] = res[i >> 1] + (i & 1)
+        return res
+#time complexity: O(n) where n is the input integer 
+#space complexity: O(n) where n is the input integer
